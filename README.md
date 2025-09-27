@@ -5,14 +5,14 @@
 ```mermaid
 graph TB
     %% Input Layer
-    Client[📱 Client Apps] --> API[🌐 Express API]
-    Upload[📄 File Upload] --> API
+    Client[Client Apps] --> API[Express API]
+    Upload[File Upload] --> API
     
     %% Core Processing
-    API --> Health[🏥 HealthProfileService]
-    Health --> AI[🤖 AI Service]
-    Health --> OCR[👁️ OCR Service]
-    Health --> PDF[📄 PDF Converter]
+    API --> Health[HealthProfileService]
+    Health --> AI[AI Service]
+    Health --> OCR[OCR Service]
+    Health --> PDF[PDF Converter]
     
     %% External Services
     AI --> Gemini[Google Gemini 2.5]
@@ -20,14 +20,20 @@ graph TB
     PDF --> Tools[PDF Tools]
     
     %% Storage
-    Health --> Files[(📁 File Storage)]
-    Health --> Profiles[(👤 User Profiles)]
+    Health --> Files[(File Storage)]
+    Health --> Profiles[(User Profiles)]
     
     %% Processing Pipeline
-    Health --> Step1[1️⃣ Parse Input]
-    Step1 --> Step2[2️⃣ Extract Factors]
-    Step2 --> Step3[3️⃣ Classify Risk]
-    Step3 --> Step4[4️⃣ Recommendations]
+    Health --> Step1[1. Parse Input]
+    Step1 --> Step2[2. Extract Factors]
+    Step2 --> Step3[3. Classify Risk]
+    Step3 --> Step4[4. Recommendations]
+    
+    %% Styling
+    classDef default fill:#ffffff,stroke:#000000,stroke-width:2px,color:#000000
+    classDef storage fill:#f5f5f5,stroke:#000000,stroke-width:2px,color:#000000
+    
+    class Files,Profiles storage
 ```
 
 ## Core Components
